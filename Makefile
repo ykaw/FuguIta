@@ -29,7 +29,7 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-# $Id: Makefile,v 1.138 2026/10/20 16:39:04 kaw Exp $
+# $Id: Makefile,v 1.139 2026/12/16 07:49:17 kaw Exp $
 
 #========================================
 # global definitions
@@ -38,7 +38,7 @@ PROJNAME = FuguIta
 VERSION != uname -r
 VER     != uname -r | tr -d .
 # e.g. VERSTAT=_cur
-VERSTAT  =
+VERSTAT ?=
 ARCH    != uname -m
 DATE    != date +%Y%m%d
 REV     != if [[ -r rev.count ]] ; then\
@@ -347,14 +347,11 @@ rdroot.ffsimg: /usr/src/etc/etc.$(ARCH)/MAKEDEV\
 	sed '/^daemon:/,/:tc=default:/ s/:datasize=[^:][^:]*:/:datasize=infinity:/'\
 	    /usr/src/etc/etc.$(ARCH)/login.conf > /mnt/boottmp/login.conf
 	cp -p lib/bootbin/obj/bootbin /mnt/boottmp
-	for prog in disklabel gzip halt init ln mount mount_cd9660 mount_ext2fs\
+	for prog in disklabel gzip halt init ksh ln mount mount_cd9660 mount_ext2fs\
 	            mount_ffs mount_mfs mount_msdos mount_ntfs mount_vnd newfs\
-	            reboot sed sleep swapctl swapon sysctl umount vnconfig; do\
+	            reboot sed sh sleep swapctl swapon sysctl umount vnconfig; do\
 	    ln -f /mnt/boottmp/bootbin /mnt/boottmp/$$prog;\
 	done
-	rm -f /mnt/boottmp/ksh /mnt/boottmp/sh
-	cp -p /bin/ksh /mnt/boottmp/.
-	ln /mnt/boottmp/ksh /mnt/boottmp/sh
 	umount /mnt || { sync; sleep 15; sync; umount /mnt; }
 	vnconfig -u vnd0
 

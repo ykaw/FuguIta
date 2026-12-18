@@ -29,7 +29,7 @@
 # (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 # OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-# $Id: Makefile,v 1.139 2026/12/16 07:49:17 kaw Exp $
+# $Id: Makefile,v 1.140 2026/12/18 06:34:40 kaw Exp $
 
 #========================================
 # global definitions
@@ -545,7 +545,7 @@ clean:
 .PHONY: rdclean
 rdclean:
 	rm -rf rdroot.ffsimg
-	cd lib/bootbin && rm -rf obj
+	cd lib/bootbin && rm -rf obj && mkdir obj
 	cd lib/bootbin/special && rm -f Makefile.inc
 	cd lib/bootbin/special && rm -rf */obj
 

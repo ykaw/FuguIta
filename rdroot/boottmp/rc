@@ -567,15 +567,15 @@ echo "# generated automatically at boot time" > /boottmp/fstab
 /sbin/mount | \
 while read ln; do
     set - $ln
-    case X"$3"X in
-        X/X)
+    case "$3" in
+        '/')
             echo /dev/rd0a / ffs rw 0 0 ;;
-        X/etcX)
-            echo $1 $3 $5 rw 0 0 ;;
-        X/fuguitaX|X/sysmediaX)
+        '/fuguita'|'/sysmedia')
             echo $1 $3 $5 ro 0 0 ;;
-        X/ramX)
+        '/ram')
             echo $memfstype $3 $5 rw,wxallowed 0 0 ;;
+        '/etc')
+            echo $1 $3 $5 rw,-s0 0 0 ;;
         *)
             echo $1 $3 $5 defaults 0 0 ;;
     esac
@@ -1228,10 +1228,6 @@ EOT
             fi
             cd /
             umount /mnt
-
-            # fix /etc/fstab
-            cp /boottmp/fstab /ram/etc
-            echo "swap /etc tmpfs rw,-s0 0 0" >> /ram/etc/fstab
 
             # move /ram/etc to /etc
             mv /ram/etc/.??* /etc 2>/dev/null
